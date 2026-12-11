@@ -1,11 +1,11 @@
 ---
 name: firestorm-headless
-description: Use when you need your own Second Life avatar to test something in-world without the user's viewer — LSL/Luau script behaviour, object and inventory behaviour, permissions, RLV — by launching the ID-fork Firestorm viewer with --headless and driving it over its MCP server. Covers launching on a chosen port and grid, logging in from a saved login, waiting for readiness, the script-test loop, cleanup, exit codes, and the rules that keep test output contained.
+description: Use when you need your own Second Life avatar to test something in-world without the user's viewer — LSL/Luau script behaviour, object and inventory behaviour, permissions, RLV — by launching the Idyll viewer (the ID fork of Firestorm) with --headless and driving it over its MCP server. Covers launching on a chosen port and grid, logging in from a saved login, waiting for readiness, the script-test loop, cleanup, exit codes, and the rules that keep test output contained.
 ---
 
-# Testing in-world with a headless Firestorm
+# Testing in-world with a headless Idyll viewer
 
-`--headless` starts the user's ID-fork Firestorm with no window and no GPU rendering (Mesa
+`--headless` starts the user's Idyll viewer with no window and no GPU rendering (Mesa
 software GL). It logs an avatar in and serves the same MCP tools as the normal viewer, on a port
 you choose. You launch it, use it and shut it down yourself. It runs beside the user's own
 viewer without touching its settings, cache or MCP port. Linux only.
@@ -14,7 +14,7 @@ viewer without touching its settings, cache or MCP port. Linux only.
 
 ```bash
 cd ~/Work/phoenix-firestorm/build-linux-x86_64/newview/packaged
-nohup ./firestorm --headless --mcp-port 33830 --grid util.aditi.lindenlab.com \
+nohup ./idyll --headless --mcp-port 33830 --grid util.aditi.lindenlab.com \
   --login-name "<saved login>" > /tmp/headless-33830.out 2>&1 &
 ```
 
@@ -33,7 +33,7 @@ Other flags: `--run-name NAME` names the inventory run folder (default: UTC time
 
 ## Wait for ready
 
-Poll `~/.firestorm_x64_headless/<port>/headless-status.json`. Its `state` goes `starting` →
+Poll `~/.idyll_x64_headless/<port>/headless-status.json`. Its `state` goes `starting` →
 `logging_in` → `cleaning_up` → `ready`, which takes about 40 s. Connect only on `ready`. On
 `failed` the process has exited and `error` says why. The file also carries `region`,
 `run_folder_id`, `rlv_run_folder_id` and a `cleanup` report.
@@ -102,6 +102,6 @@ item for each test.
 ## Limits
 
 - Snapshots (`vision.snapshot`) work but are rendered on the CPU: untextured and slow.
-- Logs are in `~/.firestorm_x64_headless/<port>/logs/Firestorm.log`. If headless itself
+- Logs are in `~/.idyll_x64_headless/<port>/logs/Idyll.log`. If headless itself
   misbehaves, stop and report it to the user with the status file and the log. Don't modify or
   build the viewer.
